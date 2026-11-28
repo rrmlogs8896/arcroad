@@ -3,6 +3,7 @@
 # new commit, so its history grows release by release. Only files the public repo already holds are
 # updated. New files are listed for review and never added here. A privacy screen and the public
 # repo's own tests run first; any hit or failure stops before anything is pushed.
+# Files decided as private for good (28 Nov 2026) are not listed again.
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 DST="${ARCROAD_OPEN:-}"
@@ -24,7 +25,7 @@ git ls-files -z | while IFS= read -r -d '' f; do
   if [ -f "$SRC/$f" ] && ! cmp -s "$SRC/$f" "$f"; then cp "$SRC/$f" "$f"; fi
 done
 NEW=$(cd "$SRC" && git ls-files web functions pipeline tools tests docs data | while read -r f; do
-  [ -e "$DST/$f" ] || echo "$f"; done | grep -v -E '^(web/(jury|admin)/|tools/open_sync\.sh$)' || true)
+  [ -e "$DST/$f" ] || echo "$f"; done | grep -v -E '^(web/(jury|admin)/|functions/(admin|jury)/|data/candidates/|tools/(open_sync|apply_areas_candidate|build_sources)\.py$|tools/open_sync\.sh$|tests/test_(adminmap|bengaluru_remote|corridor3d|filer|hotspots|mapwatch_area|remote|routercheck|runner_image|structures|viability)\.py$)' || true)
 if git diff --quiet; then
   echo "open-sync: public copy already matches. Nothing to push."
 else

@@ -290,3 +290,19 @@ only; every measured number stays in code.
 - Form references used the UTC date (25 Nov after midnight IST); now the visitor's local date.
 - "What comes next" (/roadmap/) added to the Take part menu on every page via tools/site_nav.py.
 - TV video v6 rendered (4K, 99 s) from make_video_v6.py: 10 of 10 (7 strict), no fixed timings, no "74 junctions". Sent to Rohit in chat.
+- 28 Nov 10:10 IST: LIVE 77e94300, private head aa1712b, public arcroad-open 70e764b (286 tests). Today: one-tap help choice inside the join card (no redirect); one "+" style for every expandable block; long text folds (runs, lists, single paragraphs after the first sentence; never credits, licences, Privacy, Terms); /changes/ page plus footer link; tools/open_sync.sh runs after every deploy (updates tracked public files only, privacy screen, public tests, then one "Release" commit; new files listed for review); blur tool fixed for iPhone (pointer input, tap to blur, copy made inside the tap, press-and-hold copy shown, Save off until a box). Volunteers: 2. Open: iPhone check of the blur tool by Rohit; build_sources.py and candidate-area files held back from the public repo; B-19/B-20 redesign; fueltest result 29 Nov 07:05.
+
+## 28 Nov 2026, 23:00: privacy and dead-end pass (batch 1)
+- Live before this pass: f987c200 (12:28). Backups in arcroad-nights/_work/bak-1128night/.
+- Privacy:
+  - effort.json drive dates cut to the month, with a day index so the count stays 13;
+  - field page date range now reads "late October to late November";
+  - jury page shows month only;
+  - "after dark" removed from the S12 texts in the 3D drive.
+- Dead ends: act.html taken out of the menu (the kit is not open yet); the stale volunteer line removed and a join card added on /volunteer/.
+- Join counter: shows a number only from 50 people.
+- b04e705: /how/ now refers to public releases; /moves/ says plainly that the version is not yet in the public copy.
+- /how/: one line that the detour distance is a measure of exposure.
+- open_sync: exclusion list widened (from earlier today).
+- Known, not fixed: dated result file names and per-pass dates stay in the public repo and its history (force-push is blocked). New drives should use month-level names.
+- Note: rebuilding the field page with build_field_page.py brings back exact dates; run event_patch.py after any rebuild.
