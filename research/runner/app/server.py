@@ -30,6 +30,8 @@ import openings
 import remote
 import routercheck
 import fueltest
+import fuelstudy
+import resource
 import structures
 import viability
 import eyelab
@@ -192,6 +194,14 @@ def job_fueltest():
     return p
 
 
+def job_fuelstudy():
+    """Pre-registered (docs/PREREG-fuelstudy.md): extra km and petrol cost per crossing, per rider."""
+    OUT.mkdir(exist_ok=True)
+    p = OUT / "fuelstudy-v1.json"
+    p.write_bytes(fuelstudy.run(log, repo()))
+    return p
+
+
 def job_bengaluru_remote():
     """One night only: the remote checks on 8 Bengaluru candidate places, approved by Rohit on 6 Nov (run 7 Nov).
 
@@ -241,6 +251,8 @@ def tonight(night):
         last = [*last, ("adminmap", job_adminmap)]  # after the standing jobs, so it cannot delay them
     if night in AREASCAN_NIGHTS:
         first = [("areascan", job_areascan), *first]  # after entryscan: about 1.5 to 2.5 hours
+    if night in FUELSTUDY_NIGHTS:
+        first = [("fuelstudy", job_fuelstudy), *first]  # first: about 40 to 60 minutes, as areascan
     if night in FUELTEST_NIGHTS:
         first = [("fueltest", job_fueltest), *first]  # first: a short fetch test, about 10 minutes
     if night in ENTRYSCAN_NIGHTS:
@@ -249,6 +261,7 @@ def tonight(night):
 
 
 AREASCAN_NIGHTS = {"2026-11-26", "2026-11-27"}
+FUELSTUDY_NIGHTS = {"2026-11-29", "2026-11-30"}  # Rohit's ask, 29 Nov 2026; two nights for stability
 FUELTEST_NIGHTS = {"2026-11-28"}  # one night: Rohit's go, 28 Nov 2026
 ENTRYSCAN_NIGHTS = {"2026-11-26"}  # 27 Nov dequeued: failed its benchmark (310 m off, 2.2 vs 3.4 km)
 ADMINMAP_NIGHT = "2026-11-15"  # one night only: Sunday 15 Nov, 22:00 IST
@@ -266,7 +279,7 @@ def run_all(night=None, skip=()):
     # Same key as the Worker's R2 folder: the UTC date when the night starts (16:30 UTC = 22:00 IST).
     # After a container restart the Worker calls /start again with the night and the jobs already
     # filed (and any job that crashed the container twice), so the night resumes instead of ending.
-    STATE.update(running=True, done=[], failed={}, night=night or time.strftime("%Y-%m-%d", time.gmtime()),
+    STATE.update(running=True, done=[], failed={}, peak_mb={}, night=night or time.strftime("%Y-%m-%d", time.gmtime()),
                  resumed=bool(skip), skipped=list(skip))
     jobs = [(n, f) for n, f in tonight(STATE["night"]) if n not in set(skip)]
     if skip:
@@ -280,6 +293,9 @@ def run_all(night=None, skip=()):
         except Exception as e:
             STATE["failed"][name] = str(e)[:300]
             log(f"FAILED {name}: {e}")
+        finally:
+            STATE["peak_mb"][name] = {"self": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024),
+                                      "children": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024)}
         filer.file_result(STATE["night"], name, FILES.get(name, ""), STATE, log)
     STATE["running"] = False
     filer.put(f"nights/{STATE['night']}/status.json", json.dumps(STATE, indent=1).encode(),
