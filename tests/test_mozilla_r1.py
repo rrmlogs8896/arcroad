@@ -40,7 +40,7 @@ def test_headline_uses_the_strict_count_everywhere():
     22 Nov 2026 (independent review): all scored directions matched, so the headline says so
     and gives the strict count beside it; "S of N" must never be shown as if the rest failed."""
     field = (WEB / "field" / "index.html").read_text()
-    m = re.search(r'<p class="lead">All (\d+) comparable directions matched the model, and none failed\. (\d+) of them were judged under the rules', field)
+    m = re.search(r'<p class="lead">All (\d+) directions we could score matched the map, and none failed: (\d+) under rules written down before we drove', field)
     assert m, "field lead must state the full count and the strict count"
     n, strict = m.group(1), m.group(2)
     for rel in ("index.html", "moves/index.html"):

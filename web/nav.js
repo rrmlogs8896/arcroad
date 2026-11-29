@@ -171,3 +171,19 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
   addEventListener('hashchange',openTo);
 })();
+// phone menu (29 Nov 2026): on small screens the links fold behind one "Menu" button.
+;(function () {
+  var nav = document.querySelector('.sn'); if (!nav || nav.querySelector('.sn-menu')) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'sn-menu'; b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<i aria-hidden="true"></i>Menu';
+  var home = nav.querySelector('.sn-home');
+  if (home) home.insertAdjacentElement('afterend', b); else nav.insertBefore(b, nav.firstChild);
+  nav.classList.add('sn-m');
+  b.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = !nav.classList.contains('sn-open');
+    nav.classList.toggle('sn-open', open); b.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('sn-open')) { nav.classList.remove('sn-open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+})();

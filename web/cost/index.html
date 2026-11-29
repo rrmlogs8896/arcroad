@@ -328,7 +328,7 @@ img,svg,canvas,video{max-width:100%}
         <p class="big num" id="peryear">₹0</p>
         <p class="unit" id="unitline">per year, for detours alone</p>
         <div class="split">
-          <div><b class="num" id="perday">₹0</b><span>per day</span></div>
+          <div><b class="num" id="perday">₹0</b><span>per day you cross</span></div>
           <div><b class="num" id="permonth">₹0</b><span>per month</span></div>
           <div><b class="num" id="horizon">₹0</b><span id="horizon-l">over 10 years</span></div>
           <div><b class="num" id="kmyear">0</b><span>km driven for nothing, a year</span></div>
@@ -578,7 +578,7 @@ img,svg,canvas,video{max-width:100%}
     el("people-o").textContent = o.people.toLocaleString("en-IN");
 
     el("peryear").textContent = rupees(m.year1);
-    el("perday").textContent = rupees(m.year1 / 365);
+    el("perday").textContent = rupees(m.year1 / Math.max(1, o.days));
     el("permonth").textContent = rupees(m.year1 / 12);
     el("horizon").textContent = rupees(m.horizon);
     el("horizon-l").textContent = "over " + o.years + (o.years === 1 ? " year" : " years");

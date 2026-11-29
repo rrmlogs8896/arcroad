@@ -68,6 +68,17 @@ def mins(s):
     return "—" if s is None else f"{s / 60:.1f} min"
 
 
+def place_cell(pid: str) -> str:
+    """Area name first, code underneath (29 Nov 2026 review: codes alone read as an internal dashboard)."""
+    p = os.path.join(ROOT, "web", "globe", "data", "road_names.json")
+    try:
+        with open(p, encoding="utf-8") as fh:
+            area = (json.load(fh).get("spots", {}).get(pid) or {}).get("area")
+    except (OSError, ValueError, AttributeError):
+        area = None
+    return f'{html.escape(area)} <small class="code">{html.escape(pid)}</small>' if area else html.escape(pid)
+
+
 def render(day: dict) -> str:
     NAV = nav("../", "field/", True)
     e = html.escape
@@ -77,7 +88,7 @@ def render(day: dict) -> str:
             continue
         lvl = "driven" if r["level"] == 1 else "candidate"
         rows.append(
-            f'<tr class="{lvl}"><td>{e(r["id"])}</td><td>{e(short_date(r.get("date")))}</td><td>{DIRS.get(r["dir"], r["dir"])}</td>'
+            f'<tr class="{lvl}"><td>{place_cell(r["id"])}</td><td>{e(short_date(r.get("date")))}</td><td>{DIRS.get(r["dir"], r["dir"])}</td>'
             f'<td class="n">{km(r.get("straight_m"))}</td><td class="n">{km(r.get("model_m"))}</td>'
             f'<td class="n"><b>{km(r["driven_m"])}</b></td><td class="n">{mins(r["seconds"])}</td>'
             f'<td>{e(VERDICT.get(r["verdict"], r["verdict"]))}</td><td>{e(r["label"])}</td>'
@@ -93,12 +104,10 @@ def render(day: dict) -> str:
     if not ph:
         posthoc_note = ""
     else:
-        names = ph[0] if len(ph) == 1 else f"{', '.join(ph[:-1])} and {ph[-1]}"
-        judged = "was judged under a rule" if len(ph) == 1 else "were judged under rules"
-        posthoc_note = (f" {names} {judged} changed after the drive was seen; see the limits below.")
+        posthoc_note = " How each one was scored is under Limits, below."
     if n_match == n_graded:
-        lead_main = (f"All {n_graded} comparable directions matched the model, and none failed."
-                     f" {n_strict} of them were judged under the rules and tolerance fixed before the drive.")
+        lead_main = (f"All {n_graded} directions we could score matched the map, and none failed:"
+                     f" {n_strict} under rules written down before we drove, {n_graded - n_strict} under a rule added later.")
     else:
         lead_main = (f"{n_match} of {n_graded} comparable directions matched the model;"
                      f" {n_strict} of them under the rules and tolerance fixed before the drive.")

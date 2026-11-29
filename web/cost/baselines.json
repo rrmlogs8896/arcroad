@@ -135,6 +135,6 @@
    "source": "Place S18, driven in November 2026"
   }
  ],
- "assumptions": "Two crossings a day, 300 days a year, one person on a petrol two-wheeler (about 73% of Telangana's vehicles). Every other setting is the calculator's default.",
+ "assumptions": "Two crossings a day, 300 days a year, one person on a petrol two-wheeler (two-wheelers are about 73% of Telangana's vehicles). Every other setting is the calculator's default.",
  "_build": "ar-4b13bb957444"
 }

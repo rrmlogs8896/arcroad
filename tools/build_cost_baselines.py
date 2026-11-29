@@ -71,7 +71,7 @@ def build():
     return {"built_from": "data/field/*-results.json (passes that matched the model, road-class rule applied)",
             "drives": when, "drive_dates": [dates[0], dates[-1]], "passes": rows, "cards": cards,
             "assumptions": "Two crossings a day, 300 days a year, one person on a petrol two-wheeler "
-                           "(about 73% of Telangana's vehicles). Every other setting is the calculator's default."}
+                           "(two-wheelers are about 73% of Telangana's vehicles). Every other setting is the calculator's default."}
 
 
 def keep_mark(data):

@@ -182,5 +182,16 @@
 
 
   d.body.appendChild(panel); d.body.appendChild(fab);
+  /* phones: step aside while scrolling down, come back on scroll up (29 Nov 2026) */
+  (function () {
+    var last = window.scrollY || 0, small = window.matchMedia("(max-width:520px)");
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY || 0;
+      if (!small.matches || !panel.hidden) { fab.classList.remove("ak-away"); last = y; return; }
+      if (y > last + 8 && y > 120) fab.classList.add("ak-away"); else if (y < last - 8) fab.classList.remove("ak-away");
+      last = y;
+    }, { passive: true });
+  })();
+
 })();
 ;(globalThis.__ar=globalThis.__ar||[]).push("ar-17c4bccb827c");

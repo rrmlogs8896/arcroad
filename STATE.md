@@ -306,3 +306,27 @@ only; every measured number stays in code.
 - open_sync: exclusion list widened (from earlier today).
 - Known, not fixed: dated result file names and per-pass dates stay in the public repo and its history (force-push is blocked). New drives should use month-level names.
 - Note: rebuilding the field page with build_field_page.py brings back exact dates; run event_patch.py after any rebuild.
+
+## 28 Nov 2026, 23:30: batch 2 and calm home page
+- Batch 1 went live as ec6137fa and was committed as e9cbcd6. That commit also caught the early batch 2 edits.
+- Counts:
+  - home says "7 places driven · 13 days of driving";
+  - /drive/ says "six of the seven places";
+  - /data/ says "8 Indian cities so far (the globe shows 29)".
+- Headline: 12,585 points now carries "about 11,000 of them inside the study area" (12.2% outside, as disclosed further down).
+- Worst areas: Padamati Sai Guda (likely a map gap) moved from #1 to the bottom of the list, still flagged.
+- Cost: the home card shows ₹3,700 to ₹12,700 (fuel and wear alone, up to time at ₹120 an hour). The 50,000-commuter CO₂ total and the live clock are gone from home, /moves/ and /cost/; clock.js is kept but unused.
+- /how/:
+  - the route code no longer claims "only legal turns";
+  - it discloses that mapped turn bans are not read, and that OSRM and Valhalla (which do read them) are used as cross-checks.
+- /roads/: a blur or takedown line with hello@arcroad.org.
+- /volunteer/:
+  - the duplicate join card was taken back out (the page already has its own sign-up form);
+  - "Run a city" no longer promises a public notebook;
+  - the section heading was renamed.
+- Home layout: the top "Driven results" strip moved under the findings band (one banner left); the green cost card moved out of the hero; the Hyderabad label now lines up with the brand.
+- Public README (arcroad-open): no longer points to notebooks/ or AGENTS.md, which are not public. To be committed there.
+- ask-index rebuilt.
+- 29 Nov 10:40 IST: fuelstudy-v1 written (docs/PREREG-fuelstudy.md, research/runner/app/fuelstudy.py, tests/test_fuelstudy.py), queued for the 29 and 30 Nov nights, first in the queue. Same points as areascan; petrol inputs are web/cost's (50 / 16 km a litre, Rs 116.15, 16 Oct). Every job now records peak memory in status.json (peak_mb). Needs Rohit's runner deploy.
+- 29 Nov 14:55 IST: Gemini 4 Neon review loop run 1 (new chat, review pack in review/, screenshots of current build incl. undeployed batch 2). Live unchanged: ec6137fa; batch 2 still staged. Adopt (queued, not built): fix Ask arcroad pill overlapping buttons on phone (04, 08); proper mobile menu instead of clipped nav; one data file for every figure; codes to place names; methodology one tap down on /field/; "per day" on /cost/ is annual/365 while the year uses 300 days, relabel "per calendar day" or use working days; reword "petrol two-wheeler (about 73% of Telangana's vehicles)" to "two-wheelers are about 73% of vehicles" (source: TG Transport May 2023, 1.13 of 1.54 crore); register reasons only from official orders or RTI replies; wrong-side comparison framed as design evidence, never an excuse; start accountability with 2 tracks (median register, KPHB U-turn audit). Set aside: S18 "1.53 km at 8 km/h contradicts 1.58 km" (two directions: A to B 1.58 driven, B to A 1.53 extra at peak; fix is labelling the direction, not the number); T2 evidence-level wording to check, not an error yet. Rohit's calls: rotating headline vs lead with the detour hook (Gemini says weak); light theme everywhere vs current dark; Telugu toggle now or later. Queued: road search placement check (exists on home, below the fold).
+- 29 Nov 15:25 IST: batch 3 built from the Gemini review (Rohit: "proceed basis Gemini findings and your judgement"). Home: words-only headline, one of six by day (IST, no storage, web/hero.js), proof line filled from globe/data/places.json (S18 driven A to B). Phone: "Menu" button folds the nav (nav.js, nav.css; overrides the pages' inline nowrap); Ask arcroad becomes a 48 px round button that steps aside while scrolling down (ask.css, ask.js). /field/: lead reworded to plain words with both counts (builder and test updated to match); table shows area name with code underneath (place_cell in build_field_page.py). /cost/: "per day you cross" = year / days (was year / 365); 73% wording fixed in builder and baselines.json. /drive/: description cut to 134 characters (test). Checks: 37 tests in the bridge subset pass; phone and desktop screenshots of home, field, cost, drive, evidence: no script errors, no overflow, no tap target under 44 px in the menu. Decisions taken by Claude: rotation kept but secondary; theme unification and a Telugu toggle deferred to the next batch (one Telugu line to be checked by Rohit first). Backups: _work/bak-1129b3. Rollback: the live deployment before this one (ec6137fa unless batch 2 went out separately).
